@@ -4,9 +4,9 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   LayoutDashboard, Train, BrainCircuit, Bell, Search, Clock, MapPin, 
-  AlertTriangle, DollarSign, Zap, TrendingUp, TrendingDown,
+  AlertTriangle, IndianRupee, Zap, TrendingUp, TrendingDown,
   ShoppingBag, Package, CheckCircle2, ChevronRight, UserCircle, Bot, X, Send,
-  Wifi, Activity, ArrowUpRight, ShieldCheck, Map, Settings, PieChart, RefreshCcw, WifiHigh, Sparkles, Server, Cpu, Database, ChevronDown, Camera, Radio
+  Wifi, Activity, ArrowUpRight, ShieldCheck, Map, Settings, PieChart, RefreshCcw, WifiHigh, Sparkles, Server, Cpu, Database, ChevronDown, Radio, Users, CloudRain, ThermometerSun, Check
 } from 'lucide-react';
 import {
   AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, Legend
@@ -33,16 +33,19 @@ const financialBreakdownData = [
 ];
 
 const initialLiveTrainsData = [
-  { id: '22436', name: 'Vande Bharat', route: 'NDLS → BSB', zone: 'NR', status: 'On Time', speed: 130, storesOnboard: 8, inventoryHealth: 35, nextStation: 'Kanpur', eta: '45m', progress: 65, lat: 26.5, lng: 80.3 },
-  { id: '12951', name: 'Mumbai Rajdhani', route: 'MMCT → NDLS', zone: 'WR', status: 'On Time', speed: 110, storesOnboard: 12, inventoryHealth: 88, nextStation: 'Surat', eta: '1h 15m', progress: 20, lat: 21.1, lng: 72.8 },
-  { id: '12004', name: 'Shatabdi Exp', route: 'LKO → NDLS', zone: 'NR', status: 'Delayed', speed: 90, storesOnboard: 6, inventoryHealth: 62, nextStation: 'Ghaziabad', eta: '20m', progress: 85, lat: 28.6, lng: 77.4 },
-  { id: '12627', name: 'Karnataka Exp', route: 'SBC → NDLS', zone: 'SWR', status: 'On Time', speed: 85, storesOnboard: 10, inventoryHealth: 25, nextStation: 'Bhopal', eta: '2h 10m', progress: 40, lat: 23.2, lng: 77.4 },
-  { id: '12269', name: 'Duronto Exp', route: 'MAS → NZM', zone: 'SR', status: 'On Time', speed: 100, storesOnboard: 8, inventoryHealth: 75, nextStation: 'Vijayawada', eta: '3h', progress: 15, lat: 16.5, lng: 80.6 },
+  { id: '22436', name: 'Vande Bharat', route: 'NDLS → BSB', zone: 'NR', status: 'On Time', speed: 130, storesOnboard: 8, inventoryHealth: 35, nextStation: 'Kanpur', eta: '45m', progress: 65, lat: 26.5, lng: 80.3, inventory: [{name: 'Water Bottles', qty: 12}, {name: 'Veg Thali', qty: 4}, {name: 'Snacks', qty: 45}] },
+  { id: '12951', name: 'Mumbai Rajdhani', route: 'MMCT → NDLS', zone: 'WR', status: 'On Time', speed: 110, storesOnboard: 12, inventoryHealth: 88, nextStation: 'Surat', eta: '1h 15m', progress: 20, lat: 21.1, lng: 72.8, inventory: [{name: 'Water Bottles', qty: 150}, {name: 'Veg Thali', qty: 85}, {name: 'Snacks', qty: 120}] },
+  { id: '12004', name: 'Shatabdi Exp', route: 'LKO → NDLS', zone: 'NR', status: 'Delayed', speed: 90, storesOnboard: 6, inventoryHealth: 62, nextStation: 'Ghaziabad', eta: '20m', progress: 85, lat: 28.6, lng: 77.4, inventory: [{name: 'Water Bottles', qty: 45}, {name: 'Veg Thali', qty: 12}, {name: 'Snacks', qty: 30}] },
+  { id: '12627', name: 'Karnataka Exp', route: 'SBC → NDLS', zone: 'SWR', status: 'On Time', speed: 85, storesOnboard: 10, inventoryHealth: 25, nextStation: 'Bhopal', eta: '2h 10m', progress: 40, lat: 23.2, lng: 77.4, inventory: [{name: 'Water Bottles', qty: 5}, {name: 'Veg Thali', qty: 2}, {name: 'Snacks', qty: 10}] },
+  { id: '12269', name: 'Duronto Exp', route: 'MAS → NZM', zone: 'SR', status: 'On Time', speed: 100, storesOnboard: 8, inventoryHealth: 75, nextStation: 'Vijayawada', eta: '3h', progress: 15, lat: 16.5, lng: 80.6, inventory: [{name: 'Water Bottles', qty: 80}, {name: 'Veg Thali', qty: 40}, {name: 'Snacks', qty: 60}] },
 ];
 
-const initialAlerts = [
-  { id: 'AI-782', train: 'Vande Bharat Exp (22436)', issue: 'Water Depleting Rapidly', trigger: '80% stock sold in last 1hr', recommendation: 'Dispatch 200 units to Kanpur Central', action: 'Auto-Procured', urgency: 'Critical' },
-  { id: 'AI-783', train: 'Karnataka Express (12627)', issue: 'Dinner Combos Needed', trigger: 'Crossing dinner zone soon', recommendation: 'Prepare 150 Veg Thalis at Bhopal', action: 'Sent to Kitchen', urgency: 'High' },
+const mockStaffData = [
+  { id: 'V-1042', name: 'Ramesh Kumar', location: 'NDLS Kiosk 4', status: 'Active Shift', deliveries: 142, rating: 4.8 },
+  { id: 'V-0891', name: 'Suresh Singh', location: 'Train 22436', status: 'Onboard', deliveries: 85, rating: 4.9 },
+  { id: 'V-2204', name: 'Amit Patel', location: 'Surat Hub', status: 'Resting', deliveries: 320, rating: 4.6 },
+  { id: 'V-1198', name: 'Priya Sharma', location: 'Bhopal Base', status: 'Active Shift', deliveries: 215, rating: 5.0 },
+  { id: 'V-0755', name: 'Rahul Verma', location: 'Train 12951', status: 'Onboard', deliveries: 64, rating: 4.7 },
 ];
 
 const StatCard = ({ title, value, change, isPositive, icon: Icon, trend, delay, glowColor, subtext }: any) => (
@@ -79,43 +82,8 @@ const StatCard = ({ title, value, change, isPositive, icon: Icon, trend, delay, 
   </motion.div>
 );
 
-const CameraFeed = ({ id, location, noise }: any) => (
-  <div className="relative bg-slate-950 rounded-xl border border-slate-800 overflow-hidden aspect-video shadow-inner group">
-    {/* Simulated CRT noise background using CSS */}
-    <div className="absolute inset-0 opacity-20 pointer-events-none" style={{
-      backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-      transform: `translate(${noise}px, ${noise}px)`
-    }} />
-    
-    <div className="absolute top-2 left-3 flex items-center gap-2">
-       <div className="flex items-center gap-1 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-mono text-rose-500">
-         <span className="w-1.5 h-1.5 bg-rose-500 rounded-full animate-pulse" /> REC
-       </div>
-       <div className="bg-black/60 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-mono text-white">
-         CAM-{id}
-       </div>
-    </div>
-    
-    <div className="absolute bottom-2 left-3 text-[10px] font-mono text-white/70 bg-black/40 px-1 rounded">
-       {location} Kiosk
-    </div>
-    
-    <div className="absolute bottom-2 right-3 text-[10px] font-mono text-emerald-400 bg-black/40 px-1 rounded flex items-center gap-1">
-       <Wifi className="w-3 h-3" /> Live
-    </div>
-
-    {/* Artificial scanning line */}
-    <motion.div 
-      animate={{ y: ["0%", "100%", "0%"] }}
-      transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-      className="absolute top-0 left-0 w-full h-[2px] bg-white/10 shadow-[0_0_10px_rgba(255,255,255,0.5)] z-10"
-    />
-  </div>
-);
-
 export default function VendorDashboard() {
   const [activeTab, setActiveTab] = useState('command');
-  const [isAiChatOpen, setIsAiChatOpen] = useState(false);
   const [currentTime, setCurrentTime] = useState('');
   
   // LIVE SYSTEM STATE
@@ -124,13 +92,13 @@ export default function VendorDashboard() {
   const [totalStores, setTotalStores] = useState(3840);
   const [zonalSales, setZonalSales] = useState(initialZonalSalesData);
   const [liveTrains, setLiveTrains] = useState(initialLiveTrainsData);
+  const [selectedTrain, setSelectedTrain] = useState<any>(null); // Interactive Sidepanel state
   
   // ADVANCED AI & FINANCIAL STATE
   const [aiSavings, setAiSavings] = useState(145200);
-  const [aiLogs, setAiLogs] = useState<{id: number, time: string, msg: string, train: string}[]>([]);
+  const [aiLogs, setAiLogs] = useState<{id: number, time: string, msg: string, train: string, approved: boolean}[]>([]);
   const [livePopup, setLivePopup] = useState<any>(null);
   const [serverMetrics, setServerMetrics] = useState({ ping: 42, cpu: 12, memory: 45 });
-  const [noiseVal, setNoiseVal] = useState(0);
 
   const zoneStats = [
     { name: 'Western', code: 'WR', sales: `₹${(totalRevenue * 0.25 / 100000).toFixed(1)}L`, profit: '₹1.5L', stores: Math.floor(totalStores*0.3), trains: Math.floor(activeTrainsCount*0.25), trend: '+15%', color: '#3b82f6' },
@@ -141,11 +109,10 @@ export default function VendorDashboard() {
   ];
 
   useEffect(() => {
-    // Clock & Camera Noise
+    // Clock
     const fastInterval = setInterval(() => {
        const now = new Date();
        setCurrentTime(now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
-       setNoiseVal(Math.random() * 5); // creates static effect for CCTV
     }, 1000);
 
     // AUTONOMOUS AI SIMULATOR
@@ -172,7 +139,7 @@ export default function VendorDashboard() {
           lng: train.lng + (Math.random() * 0.1 - 0.05)
        })));
 
-       // Autonomous AI Actions (15% chance per tick to generate an autonomous decision)
+       // Interactive AI Actions (15% chance per tick to generate a pending action)
        if (Math.random() > 0.85) {
           const trains = ["Rajdhani (12951)", "Vande Bharat (22436)", "Duronto (12269)", "Shatabdi (12004)"];
           const items = ["Water Bottles", "Veg Thalis", "Cold Drinks", "Snack Packs"];
@@ -183,8 +150,8 @@ export default function VendorDashboard() {
           const hub = hubs[Math.floor(Math.random() * hubs.length)];
           const amount = Math.floor(Math.random() * 150) + 50;
           
-          const msg = `Auto-Procured ${amount} units of ${item} to ${hub}.`;
-          const newLog = { id: Date.now(), time: new Date().toLocaleTimeString(), msg, train };
+          const msg = `AI recommends dispatching ${amount} units of ${item} to ${hub}.`;
+          const newLog = { id: Date.now(), time: new Date().toLocaleTimeString(), msg, train, approved: false };
           
           setAiLogs(prev => [newLog, ...prev].slice(0, 8)); // Keep last 8 logs
           setLivePopup(newLog);
@@ -214,10 +181,15 @@ export default function VendorDashboard() {
     };
   }, []);
 
+  const approveAiAction = (id: number) => {
+    setAiLogs(prev => prev.map(log => log.id === id ? { ...log, approved: true } : log));
+  };
+
   const tabs = [
     { id: 'command', name: 'Zonal Command', icon: LayoutDashboard },
     { id: 'inventory', name: 'AI Automations', icon: BrainCircuit },
     { id: 'trains', name: 'Live Radar', icon: Map },
+    { id: 'staff', name: 'Vendors & Staff', icon: Users },
     { id: 'financials', name: 'Financials', icon: PieChart },
   ];
 
@@ -230,7 +202,7 @@ export default function VendorDashboard() {
     <div className="min-h-screen bg-[#050914] text-slate-50 flex flex-col font-sans overflow-hidden">
       
       {/* Global System Ticker Marquee */}
-      <div className="h-8 bg-indigo-600 border-b border-indigo-500/50 flex items-center overflow-hidden whitespace-nowrap relative z-50 shadow-md">
+      <div className="h-8 bg-indigo-600 border-b border-indigo-500/50 flex items-center overflow-hidden whitespace-nowrap relative z-50 shadow-md shrink-0">
          <div className="absolute left-0 top-0 bottom-0 w-10 bg-gradient-to-r from-indigo-600 to-transparent z-10" />
          <div className="absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-indigo-600 to-transparent z-10" />
          <div className="bg-indigo-700 h-full px-3 text-xs font-black uppercase tracking-widest flex items-center shrink-0 border-r border-indigo-500/50 z-20 text-white">
@@ -387,7 +359,7 @@ export default function VendorDashboard() {
                     <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
                       <div>
                         <h1 className="text-4xl sm:text-5xl font-black text-white mb-2 tracking-tight">Pan-India Operations</h1>
-                        <p className="text-slate-400 text-lg">Central command overview with live security feeds.</p>
+                        <p className="text-slate-400 text-lg">Central command overview and live weather impacts.</p>
                       </div>
                       <div className="px-5 py-2.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-bold flex items-center gap-2 shadow-[0_0_20px_#10b98120]">
                          <span className="relative flex h-3 w-3">
@@ -400,7 +372,7 @@ export default function VendorDashboard() {
 
                     {/* Top Stats */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
-                      <StatCard title="Live Revenue (Today)" value={formatCurrency(totalRevenue)} change="+14.5%" isPositive={true} icon={DollarSign} trend="Across 5 Zones" delay={0.1} glowColor="#8b5cf6" />
+                      <StatCard title="Live Revenue (Today)" value={formatCurrency(totalRevenue)} change="+14.5%" isPositive={true} icon={IndianRupee} trend="Across 5 Zones" delay={0.1} glowColor="#8b5cf6" />
                       <StatCard title="Total Trains Running" value={activeTrainsCount.toLocaleString()} change="Active Now" isPositive={true} icon={Train} trend="Currently in transit" delay={0.2} glowColor="#3b82f6" />
                       <StatCard title="Total Stores Online" value={totalStores.toLocaleString()} change="Syncing" isPositive={true} icon={ShoppingBag} trend="Kiosks & Vendors" delay={0.3} glowColor="#10b981" />
                       <StatCard title="AI Interventions" value="1,240" change="Autonomous" isPositive={true} icon={BrainCircuit} trend="Automated restocks today" delay={0.4} glowColor="#ec4899" />
@@ -448,25 +420,43 @@ export default function VendorDashboard() {
                         </div>
                       </div>
 
-                      {/* CCTV Grid Simulator */}
+                      {/* Live Weather Impact Simulator */}
                       <div className="bg-[#0a0f1c] border border-slate-800 rounded-[2.5rem] p-8 shadow-2xl relative overflow-hidden flex flex-col">
                         <div className="flex justify-between items-center mb-6">
                           <div>
                              <h2 className="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-                                <Camera className="w-6 h-6 text-indigo-400" /> Kiosk Feeds
+                                <CloudRain className="w-6 h-6 text-indigo-400" /> Weather Impact
                              </h2>
-                             <p className="text-slate-400 mt-1 text-sm">Security & Stock Monitoring</p>
+                             <p className="text-slate-400 mt-1 text-sm">AI adjusting inventory to weather patterns.</p>
                           </div>
                         </div>
-                        <div className="grid grid-cols-2 gap-3 flex-1">
-                           <CameraFeed id="NDLS-01" location="New Delhi" noise={noiseVal} />
-                           <CameraFeed id="BCT-04" location="Mumbai" noise={noiseVal} />
-                           <CameraFeed id="HWH-02" location="Howrah" noise={noiseVal} />
-                           <CameraFeed id="MAS-09" location="Chennai" noise={noiseVal} />
+                        <div className="space-y-4 flex-1">
+                           <div className="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl relative overflow-hidden">
+                              <div className="absolute -right-4 -top-4 w-16 h-16 bg-rose-500/10 rounded-full blur-xl" />
+                              <div className="flex justify-between items-center mb-2">
+                                 <h4 className="text-white font-bold text-sm flex items-center gap-2"><ThermometerSun className="w-4 h-4 text-rose-400"/> New Delhi</h4>
+                                 <span className="text-rose-400 text-xs font-bold">42°C (Heatwave)</span>
+                              </div>
+                              <p className="text-xs text-slate-400">AI shifted +30% Packaged Water and Cold Drinks to NR hubs.</p>
+                           </div>
+                           
+                           <div className="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl relative overflow-hidden">
+                              <div className="absolute -right-4 -top-4 w-16 h-16 bg-blue-500/10 rounded-full blur-xl" />
+                              <div className="flex justify-between items-center mb-2">
+                                 <h4 className="text-white font-bold text-sm flex items-center gap-2"><CloudRain className="w-4 h-4 text-blue-400"/> Mumbai Central</h4>
+                                 <span className="text-blue-400 text-xs font-bold">Heavy Rain</span>
+                              </div>
+                              <p className="text-xs text-slate-400">AI re-routed Hot Chai flasks & Snacks to incoming WR trains.</p>
+                           </div>
+                           
+                           <div className="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl">
+                              <div className="flex justify-between items-center mb-2">
+                                 <h4 className="text-white font-bold text-sm flex items-center gap-2">Chennai Central</h4>
+                                 <span className="text-slate-400 text-xs font-bold">Clear (28°C)</span>
+                              </div>
+                              <p className="text-xs text-slate-400">Normal inventory distribution maintained.</p>
+                           </div>
                         </div>
-                        <button className="w-full mt-6 py-3 bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-400 border border-indigo-500/30 rounded-xl font-bold transition-all text-sm">
-                          View All Cameras
-                        </button>
                       </div>
                     </div>
                   </div>
@@ -477,29 +467,28 @@ export default function VendorDashboard() {
                   <div className="space-y-8">
                     <div className="flex items-end justify-between">
                       <div>
-                        <h1 className="text-4xl sm:text-5xl font-black text-white mb-2 tracking-tight">AI Automations</h1>
-                        <p className="text-slate-400 text-lg">Predictive stock fulfillment and autonomous operational decisions.</p>
+                        <h1 className="text-4xl sm:text-5xl font-black text-white mb-2 tracking-tight">Interactive AI Automations</h1>
+                        <p className="text-slate-400 text-lg">Predictive stock fulfillment requiring human approval.</p>
                       </div>
                       <div className="px-5 py-2.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-400 text-sm font-bold flex items-center gap-2">
-                         <Zap className="w-4 h-4" /> Autonomous Core is ONLINE
+                         <Zap className="w-4 h-4" /> Interactive Core is ONLINE
                       </div>
                     </div>
 
                     <div className="grid xl:grid-cols-2 gap-8">
-                      {/* Live Autonomous Terminal Log */}
+                      {/* Interactive Terminal Log */}
                       <div className="bg-[#0a0f1c] border border-slate-800 rounded-[2.5rem] p-8 shadow-2xl relative flex flex-col">
                         <div className="flex justify-between items-center mb-6">
                           <div>
-                             <h2 className="text-2xl font-bold text-white tracking-tight flex items-center gap-2"><Sparkles className="w-6 h-6 text-indigo-400" /> AI Action Stream</h2>
-                             <p className="text-slate-400 mt-1 text-sm">Live autonomous decisions executed by the system.</p>
+                             <h2 className="text-2xl font-bold text-white tracking-tight flex items-center gap-2"><Sparkles className="w-6 h-6 text-indigo-400" /> Pending AI Actions</h2>
+                             <p className="text-slate-400 mt-1 text-sm">Approve or reject automated recommendations.</p>
                           </div>
                         </div>
                         
                         <div className="flex-1 bg-black/50 border border-slate-800 rounded-2xl p-5 overflow-hidden relative shadow-inner">
-                           <div className="absolute top-0 left-0 w-full h-10 bg-gradient-to-b from-black/50 to-transparent z-10" />
-                           <div className="absolute bottom-0 left-0 w-full h-10 bg-gradient-to-t from-black/50 to-transparent z-10" />
+                           <div className="absolute top-0 left-0 w-full h-10 bg-gradient-to-b from-black/50 to-transparent z-10 pointer-events-none" />
                            
-                           <div className="space-y-3 font-mono text-xs max-h-[400px] overflow-y-auto scrollbar-hide pt-4">
+                           <div className="space-y-3 font-mono text-xs h-[400px] overflow-y-auto scrollbar-hide pt-4">
                               <AnimatePresence>
                                  {aiLogs.map((log) => (
                                    <motion.div 
@@ -507,18 +496,34 @@ export default function VendorDashboard() {
                                      initial={{ opacity: 0, x: -20 }}
                                      animate={{ opacity: 1, x: 0 }}
                                      exit={{ opacity: 0, scale: 0.95 }}
-                                     className="bg-indigo-950/30 border border-indigo-500/20 p-3 rounded-xl flex items-start gap-3 text-indigo-200"
+                                     className={`border p-3 rounded-xl flex items-center justify-between gap-3 transition-colors ${log.approved ? 'bg-emerald-950/30 border-emerald-500/20 text-emerald-200' : 'bg-indigo-950/30 border-indigo-500/20 text-indigo-200'}`}
                                    >
-                                      <div className="text-slate-500 font-bold shrink-0">[{log.time}]</div>
                                       <div>
-                                         <span className="text-emerald-400 font-bold">[EXEC]</span> {log.msg} <br/>
-                                         <span className="text-slate-400 text-[10px]">TARGET: {log.train}</span>
+                                        <div className="text-slate-500 font-bold shrink-0 mb-1">[{log.time}]</div>
+                                        <div>
+                                           {log.approved ? <span className="text-emerald-400 font-bold">[EXECUTED] </span> : <span className="text-amber-400 font-bold">[PENDING] </span>}
+                                           {log.msg} <br/>
+                                           <span className="text-slate-400 text-[10px]">TARGET: {log.train}</span>
+                                        </div>
                                       </div>
+                                      {!log.approved && (
+                                        <button 
+                                          onClick={() => approveAiAction(log.id)}
+                                          className="shrink-0 bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-4 rounded-lg flex items-center gap-2 transition-all shadow-md"
+                                        >
+                                          Approve <Check className="w-4 h-4" />
+                                        </button>
+                                      )}
+                                      {log.approved && (
+                                        <div className="shrink-0 text-emerald-400 font-bold px-4 py-2 flex items-center gap-1">
+                                          <CheckCircle2 className="w-5 h-5" /> Done
+                                        </div>
+                                      )}
                                    </motion.div>
                                  ))}
                               </AnimatePresence>
                               {aiLogs.length === 0 && (
-                                 <div className="text-slate-600 italic text-center mt-10">Waiting for autonomous triggers...</div>
+                                 <div className="text-slate-600 italic text-center mt-10">Waiting for predictive model triggers...</div>
                               )}
                            </div>
                         </div>
@@ -562,11 +567,6 @@ export default function VendorDashboard() {
                                    <div className="absolute inset-0 bg-white/20 -skew-x-12 translate-x-[-100%] group-hover:translate-x-[200%] transition-transform duration-1000" />
                                 </motion.div>
                               </div>
-                              {item.urgent && (
-                                  <p className="text-xs text-rose-400 mt-2 font-semibold flex items-center gap-1.5 animate-pulse">
-                                    <AlertTriangle className="w-3.5 h-3.5" /> AI generating purchase orders automatically.
-                                  </p>
-                              )}
                             </div>
                           ))}
                         </div>
@@ -577,16 +577,11 @@ export default function VendorDashboard() {
 
                 {/* TAB 3: LIVE TRAINS */}
                 {activeTab === 'trains' && (
-                  <div className="space-y-8">
+                  <div className="space-y-8 relative">
                     <div className="flex items-end justify-between">
                       <div>
-                        <h1 className="text-4xl sm:text-5xl font-black text-white mb-2 tracking-tight">Live Train Radar</h1>
-                        <p className="text-slate-400 text-lg">Real-time GPS mapping and status of {activeTrainsCount.toLocaleString()} tracked trains.</p>
-                      </div>
-                      <div className="flex gap-3">
-                        <button className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition-colors flex items-center gap-2 shadow-[0_0_15px_#6366f150]">
-                          <MapPin className="w-4 h-4" /> Enable GPS Link
-                        </button>
+                        <h1 className="text-4xl sm:text-5xl font-black text-white mb-2 tracking-tight">Interactive Radar</h1>
+                        <p className="text-slate-400 text-lg">Click on any train row to view its exact live inventory.</p>
                       </div>
                     </div>
 
@@ -594,10 +589,9 @@ export default function VendorDashboard() {
                       {/* SVG Map Container */}
                       <div className="xl:col-span-1 bg-[#0a0f1c] border border-slate-800 rounded-[2.5rem] p-6 shadow-2xl relative flex flex-col justify-center items-center overflow-hidden">
                          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-indigo-900/20 via-[#0a0f1c] to-[#0a0f1c]"></div>
-                         
                          <h3 className="absolute top-6 left-6 text-white font-bold tracking-widest uppercase text-sm">GPS Tracking <span className="text-emerald-400 animate-pulse ml-2">● LIVE</span></h3>
                          
-                         {/* Abstract Map of India outline (simplified for effect) */}
+                         {/* Abstract Map of India outline */}
                          <div className="relative w-[80%] aspect-[3/4] mt-10">
                            <svg viewBox="0 0 100 120" className="w-full h-full opacity-30 drop-shadow-[0_0_15px_rgba(99,102,241,0.5)]">
                              <path d="M40,5 L50,0 L60,10 L70,15 L80,30 L95,45 L90,60 L85,75 L70,95 L60,115 L50,120 L40,110 L30,90 L20,70 L5,60 L10,40 L15,30 L25,20 L30,10 Z" fill="none" stroke="#6366f1" strokeWidth="1" strokeDasharray="2 2" />
@@ -606,17 +600,18 @@ export default function VendorDashboard() {
                            
                            {/* Render Live Pulsing Train Coordinates */}
                            {liveTrains.map((train) => {
-                             // Normalize map coordinates roughly for the SVG
                              const x = ((train.lng - 68) / (97 - 68)) * 100;
                              const y = 120 - (((train.lat - 8) / (37 - 8)) * 120);
+                             const isSelected = selectedTrain?.id === train.id;
                              
                              return (
                                <motion.div
                                  key={train.id}
-                                 className="absolute w-3 h-3 -ml-1.5 -mt-1.5 rounded-full"
+                                 className={`absolute w-3 h-3 -ml-1.5 -mt-1.5 rounded-full cursor-pointer z-10 transition-transform ${isSelected ? 'scale-150 border-2 border-white' : ''}`}
                                  style={{ left: `${x}%`, top: `${y}%`, backgroundColor: train.inventoryHealth < 40 ? '#f43f5e' : '#10b981' }}
-                                 animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }}
+                                 animate={{ scale: isSelected ? 1.5 : [1, 1.5, 1], opacity: [1, 0.5, 1] }}
                                  transition={{ duration: 2, repeat: Infinity }}
+                                 onClick={() => setSelectedTrain(train)}
                                >
                                   <div className={`absolute w-8 h-8 -left-2.5 -top-2.5 rounded-full animate-ping opacity-50 ${train.inventoryHealth < 40 ? 'bg-rose-500' : 'bg-emerald-500'}`} />
                                </motion.div>
@@ -625,22 +620,21 @@ export default function VendorDashboard() {
                          </div>
                       </div>
 
+                      {/* Radar Table */}
                       <div className="xl:col-span-2 bg-[#0a0f1c] border border-slate-800 rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col">
                         <div className="p-6 border-b border-slate-800 bg-slate-900/50 flex gap-4 overflow-x-auto scrollbar-hide shrink-0">
-                           <button className="px-5 py-2 rounded-full bg-white text-slate-900 font-bold text-sm shadow-md shrink-0">Live Radar ({liveTrains.length})</button>
+                           <button className="px-5 py-2 rounded-full bg-white text-slate-900 font-bold text-sm shadow-md shrink-0">All Trains ({liveTrains.length})</button>
                            <button className="px-5 py-2 rounded-full bg-slate-900 border border-slate-700 text-slate-400 font-bold text-sm hover:text-white transition-colors shrink-0">Critical Inventory (3)</button>
-                           <button className="px-5 py-2 rounded-full bg-slate-900 border border-slate-700 text-slate-400 font-bold text-sm hover:text-white transition-colors shrink-0">Delayed (2)</button>
                         </div>
                         
                         <div className="overflow-x-auto flex-1">
-                          <table className="w-full text-left border-collapse min-w-[1000px]">
+                          <table className="w-full text-left border-collapse min-w-[800px]">
                             <thead>
                               <tr className="bg-slate-950 border-b border-slate-800 text-xs font-black text-slate-500 uppercase tracking-widest">
-                                <th className="px-6 py-4 w-[25%]">Train Details</th>
+                                <th className="px-6 py-4 w-[30%]">Train Details</th>
                                 <th className="px-6 py-4 w-[25%]">Journey Progress</th>
-                                <th className="px-6 py-4 w-[20%]">Inventory Health</th>
-                                <th className="px-6 py-4 w-[15%]">Next Hub</th>
-                                <th className="px-6 py-4 text-right w-[15%]">Actions</th>
+                                <th className="px-6 py-4 w-[20%]">Health</th>
+                                <th className="px-6 py-4 w-[25%]">Next Hub</th>
                               </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-800/50">
@@ -650,13 +644,13 @@ export default function VendorDashboard() {
                                   animate={{ opacity: 1, y: 0 }}
                                   transition={{ delay: i * 0.05 }}
                                   key={train.id} 
-                                  className="hover:bg-slate-800/20 transition-colors group cursor-pointer"
+                                  onClick={() => setSelectedTrain(train)}
+                                  className={`transition-colors group cursor-pointer ${selectedTrain?.id === train.id ? 'bg-indigo-900/20' : 'hover:bg-slate-800/20'}`}
                                 >
                                   <td className="px-6 py-5">
                                     <div className="flex items-center gap-3">
-                                      <div className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center relative overflow-hidden shadow-inner">
-                                        <div className="absolute inset-0 bg-indigo-500/10 opacity-0 group-hover:opacity-100 transition-opacity" />
-                                        <Train className="w-5 h-5 text-slate-400 group-hover:text-indigo-400 transition-colors relative z-10" />
+                                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center relative overflow-hidden shadow-inner ${selectedTrain?.id === train.id ? 'bg-indigo-600 border-indigo-500' : 'bg-slate-900 border border-slate-700'}`}>
+                                        <Train className={`w-5 h-5 ${selectedTrain?.id === train.id ? 'text-white' : 'text-slate-400 group-hover:text-indigo-400'} relative z-10`} />
                                       </div>
                                       <div>
                                         <div className="text-sm font-bold text-white mb-0.5 flex items-center gap-2">
@@ -688,7 +682,6 @@ export default function VendorDashboard() {
                                       <div className="w-full bg-slate-900 rounded-full h-2 max-w-[80px] shadow-inner">
                                         <div className={`h-2 rounded-full transition-all duration-1000 ${train.inventoryHealth < 40 ? 'bg-rose-500 shadow-[0_0_10px_#f43f5e]' : train.inventoryHealth < 70 ? 'bg-amber-500' : 'bg-emerald-500'}`} style={{ width: `${train.inventoryHealth}%` }} />
                                       </div>
-                                      <span className={`text-[11px] font-bold w-6 ${train.inventoryHealth < 40 ? 'text-rose-400' : 'text-slate-400'}`}>{Math.floor(train.inventoryHealth)}%</span>
                                     </div>
                                   </td>
                                   <td className="px-6 py-5">
@@ -697,11 +690,6 @@ export default function VendorDashboard() {
                                     </div>
                                     <div className="text-[10px] text-slate-500 font-mono">ETA: {train.eta}</div>
                                   </td>
-                                  <td className="px-6 py-5 text-right">
-                                    <button className="text-[11px] font-bold text-slate-900 bg-white hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-all shadow-md">
-                                      GPS Log
-                                    </button>
-                                  </td>
                                 </motion.tr>
                               ))}
                             </tbody>
@@ -709,10 +697,135 @@ export default function VendorDashboard() {
                         </div>
                       </div>
                     </div>
+
+                    {/* Interactive Train Side Panel */}
+                    <AnimatePresence>
+                       {selectedTrain && (
+                          <motion.div 
+                             initial={{ opacity: 0, x: 300 }}
+                             animate={{ opacity: 1, x: 0 }}
+                             exit={{ opacity: 0, x: 300 }}
+                             className="fixed top-24 right-0 bottom-0 w-80 bg-slate-900/95 backdrop-blur-2xl border-l border-slate-800 shadow-2xl z-40 flex flex-col"
+                          >
+                             <div className="p-6 border-b border-slate-800 flex justify-between items-start bg-slate-950/50">
+                                <div>
+                                   <div className="text-[10px] font-black text-indigo-400 uppercase tracking-widest mb-1 flex items-center gap-2">
+                                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" /> Live Inspecting
+                                   </div>
+                                   <h3 className="text-xl font-black text-white">{selectedTrain.name}</h3>
+                                   <p className="text-sm font-mono text-slate-500">{selectedTrain.id} • {selectedTrain.zone}</p>
+                                </div>
+                                <button onClick={() => setSelectedTrain(null)} className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-slate-700 transition-colors">
+                                  <X className="w-4 h-4 text-white" />
+                                </button>
+                             </div>
+                             
+                             <div className="p-6 flex-1 overflow-y-auto">
+                                <h4 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Current Inventory Levels</h4>
+                                <div className="space-y-4">
+                                   {selectedTrain.inventory.map((item: any, i: number) => (
+                                     <div key={i} className="bg-slate-950 border border-slate-800 rounded-xl p-4">
+                                        <div className="flex justify-between text-sm mb-2 font-bold">
+                                           <span className="text-white">{item.name}</span>
+                                           <span className={item.qty < 20 ? 'text-rose-400' : 'text-emerald-400'}>{item.qty} units</span>
+                                        </div>
+                                        <div className="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
+                                          <div className={`h-full ${item.qty < 20 ? 'bg-rose-500' : 'bg-emerald-500'}`} style={{width: `${(item.qty/150)*100}%`}} />
+                                        </div>
+                                        {item.qty < 20 && (
+                                           <button className="w-full mt-3 py-2 bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 rounded-lg text-xs font-bold hover:bg-indigo-600 hover:text-white transition-colors">
+                                              Quick Restock at {selectedTrain.nextStation}
+                                           </button>
+                                        )}
+                                     </div>
+                                   ))}
+                                </div>
+                             </div>
+                          </motion.div>
+                       )}
+                    </AnimatePresence>
                   </div>
                 )}
 
-                {/* TAB 4: FINANCIALS */}
+                {/* TAB 4: VENDOR STAFF ROSTER */}
+                {activeTab === 'staff' && (
+                  <div className="space-y-8">
+                    <div className="flex items-end justify-between">
+                      <div>
+                        <h1 className="text-4xl sm:text-5xl font-black text-white mb-2 tracking-tight">Vendor & Staff Roster</h1>
+                        <p className="text-slate-400 text-lg">Manage and monitor live delivery staff across the railway network.</p>
+                      </div>
+                      <div className="flex gap-3">
+                        <button className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition-colors shadow-md">
+                          + Add Vendor
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="bg-[#0a0f1c] border border-slate-800 rounded-[2.5rem] overflow-hidden shadow-2xl">
+                      <div className="p-6 border-b border-slate-800 bg-slate-900/50">
+                         <h2 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">
+                            <Users className="w-5 h-5 text-indigo-400" /> Active Staff Roster
+                         </h2>
+                      </div>
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left border-collapse min-w-[800px]">
+                          <thead>
+                            <tr className="bg-slate-950 border-b border-slate-800 text-xs font-black text-slate-500 uppercase tracking-widest">
+                              <th className="px-8 py-5 w-[30%]">Staff Details</th>
+                              <th className="px-8 py-5 w-[25%]">Current Location</th>
+                              <th className="px-8 py-5 w-[20%]">Status</th>
+                              <th className="px-8 py-5 w-[25%]">Performance</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-800/50">
+                            {mockStaffData.map((staff, i) => (
+                              <motion.tr 
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: i * 0.05 }}
+                                key={staff.id} 
+                                className="hover:bg-slate-800/20 transition-colors group cursor-pointer"
+                              >
+                                <td className="px-8 py-6">
+                                  <div className="flex items-center gap-4">
+                                    <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-slate-800 to-slate-700 flex items-center justify-center border border-slate-600">
+                                      <UserCircle className="w-6 h-6 text-slate-300" />
+                                    </div>
+                                    <div>
+                                      <div className="text-sm font-bold text-white mb-0.5">{staff.name}</div>
+                                      <div className="text-[10px] font-mono text-slate-500">{staff.id}</div>
+                                    </div>
+                                  </div>
+                                </td>
+                                <td className="px-8 py-6">
+                                  <div className="text-sm font-bold text-white flex items-center gap-2">
+                                     <MapPin className="w-4 h-4 text-indigo-400" /> {staff.location}
+                                  </div>
+                                </td>
+                                <td className="px-8 py-6">
+                                  <span className={`inline-flex px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wide border ${
+                                    staff.status === 'Active Shift' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 
+                                    staff.status === 'Onboard' ? 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20' : 
+                                    'bg-slate-800 text-slate-400 border-slate-700'
+                                  }`}>
+                                    {staff.status}
+                                  </span>
+                                </td>
+                                <td className="px-8 py-6">
+                                  <div className="text-sm font-bold text-white">{staff.deliveries} Deliveries</div>
+                                  <div className="text-xs text-amber-400 flex items-center gap-1">★ {staff.rating} / 5.0</div>
+                                </td>
+                              </motion.tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB 5: FINANCIALS */}
                 {activeTab === 'financials' && (
                   <div className="space-y-8">
                     <div className="flex items-end justify-between">
@@ -724,7 +837,7 @@ export default function VendorDashboard() {
 
                     {/* Financial Stats */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                      <StatCard title="Gross Merchandise Value (GMV)" value={formatCurrency(totalRevenue)} isPositive={true} icon={DollarSign} trend="Total sales across network" delay={0.1} glowColor="#8b5cf6" />
+                      <StatCard title="Gross Merchandise Value (GMV)" value={formatCurrency(totalRevenue)} isPositive={true} icon={IndianRupee} trend="Total sales across network" delay={0.1} glowColor="#8b5cf6" />
                       <StatCard title="Estimated Net Profit (20%)" value={formatCurrency(totalRevenue * 0.20)} isPositive={true} icon={TrendingUp} trend="After vendor & op costs" delay={0.2} glowColor="#10b981" />
                       <StatCard title="Total AI Savings" value={formatCurrency(aiSavings)} isPositive={true} icon={ShieldCheck} trend="Prevented waste & stockouts" delay={0.3} glowColor="#3b82f6" />
                     </div>
@@ -777,7 +890,7 @@ export default function VendorDashboard() {
                </div>
                <div>
                   <div className="text-[10px] font-black text-indigo-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" /> Autonomous Action Executed
+                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" /> Action Pending Approval
                   </div>
                   <div className="text-sm font-bold text-white">{livePopup.msg}</div>
                </div>
